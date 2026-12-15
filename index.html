@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทริปอีสานริมโขง ปีใหม่</title>
+<meta name="claude:search" content="แผนเที่ยวอีสาน 7 วันช่วงปีใหม่ สำหรับสองคน เริ่มมหาสารคาม ผ่านกาฬสินธุ์ สกลนคร นครพนม ธาตุพนม บึงกาฬ อุดรธานี มีแผนที่เส้นทางแบบย่อ รายการสิ่งที่ต้องทำแต่ละวันพร้อมช่องติ๊ก และเช็คลิสต์ของที่ต้องจอง โทนสีครามกับทอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141a33;--kram:#1f2f7a;--kram2:#2c44a8;--gold:#e2a422;--sky:#eef1fb;--mute:#5b6387}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Anuphan,sans-serif;font-weight:600;line-height:1.15;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--kram);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,6vw,52px)}
+.lead{font-size:17px;max-width:34em;opacity:.92;margin:14px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px}
+.facts div b{display:block;font:600 28px/1.1 Mitr,sans-serif;color:var(--gold)}
+.facts div span{font-size:14px;opacity:.85}
+svg.map{width:100%;height:auto;display:block}
+.map text{font-family:Anuphan,sans-serif}
+.stop{cursor:pointer}
+.stop circle{transition:r .2s}
+.stop.on circle{fill:var(--gold);stroke:#fff}
+@media(prefers-reduced-motion:reduce){.stop circle{transition:none}}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dfe3f3}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--kram);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--sky)}
+.alert{background:var(--gold);color:#1b1400}
+.alert .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 32px}
+.alert h3{font-size:19px;margin-bottom:4px}
+.alert p{margin:0}
+.days{display:grid;gap:22px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(14px,3vw,36px);padding:24px 0;border-top:2px solid var(--sky)}
+@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr)}}
+.date b{display:block;font:600 44px/1 Mitr,sans-serif;color:var(--kram)}
+.date span{color:var(--mute);font-size:15px}
+.day.on .date b{color:var(--gold)}
+.day h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.drive{display:inline-block;background:var(--sky);color:var(--kram);border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:12px}
+ul.todo{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.todo label{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:8px;align-items:start;padding:8px 6px;border-radius:8px;cursor:pointer}
+.todo label:hover{background:#f6f7fd}
+.todo input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--kram)}
+.todo input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.todo .t{font-weight:600;color:var(--kram2);font-size:15px}
+.todo .n{color:var(--mute);font-size:14px;display:block}
+.todo input:checked~div{text-decoration:line-through;opacity:.55}
+.tip{margin-top:10px;border-left:4px solid var(--gold);padding:6px 12px;background:#fdf7e8;font-size:15px}
+.prog{height:8px;background:var(--sky);border-radius:99px;overflow:hidden;margin-top:12px;max-width:300px}
+.prog i{display:block;height:100%;background:var(--gold);width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.kram{background:var(--kram);color:#fff}
+.kram .todo label:hover{background:rgba(255,255,255,.08)}
+.kram .todo .n{color:#c9d1f5}
+.kram .todo .t{color:var(--gold)}
+.kram .todo input{accent-color:var(--gold)}
+h2.sec{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.bar div{height:14px;background:var(--gold);border-radius:4px}
+footer{background:#0f173f;color:#c9d1f5;font-size:14px}
+footer a{color:#fff}
+footer ul{padding-left:18px;margin:8px 0 0}
+button.reset{font:inherit;font-size:14px;background:transparent;color:#fff;border:1px solid #6f7bbf;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>ทริปอีสานริมโขง<br>27 ธ.ค. – 2 ม.ค.</h1>
+   <p class="lead">สองคน ขับรถวนจากมหาสารคาม ขึ้นสกลนคร นอนนครพนมดูไฟริมโขง แล้วเลียบแม่น้ำขึ้นไปเคาท์ดาวน์ที่บึงกาฬ ขากลับแวะพืชสวนโลกอุดรฯ</p>
+   <div class="facts">
+    <div><b>7 วัน</b><span>6 คืน</span></div>
+    <div><b>~1,250 กม.</b><span>ขับรวมโดยประมาณ</span></div>
+    <div><b>6 จังหวัด</b><span>สารคาม → อุดรฯ</span></div>
+   </div>
+  </div>
+  <svg class="map" id="map" viewBox="0 0 400 430" role="img" aria-label="แผนที่เส้นทางแบบย่อ">
+   <rect width="400" height="430" rx="16" fill="#18266a"/>
+   <path d="M0,118 C60,100 110,40 170,40 S245,62 268,92 S338,160 356,205 S350,262 350,300 L350,430 L400,430 L400,0 L0,0Z" fill="#14205a"/>
+   <text x="300" y="40" fill="#8f9ad6" font-size="14">ลาว</text>
+   <path d="M0,118 C60,100 110,40 170,40 S245,62 268,92 S338,160 356,205 S350,262 350,300 L350,430" fill="none" stroke="#5d8ce8" stroke-width="7" stroke-linecap="round"/>
+   <text x="276" y="128" fill="#9cc0ff" font-size="13" transform="rotate(48 276 128)">แม่น้ำโขง</text>
+   <path id="route" d="M114,392 L147,354 L150,311 L247,242 L340,206 L336,275 L340,206 L222,104 L172,60 L184,86 L36,206 L114,392" fill="none" stroke="#e2a422" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+   <g id="stops"></g>
+   <text x="16" y="420" fill="#8f9ad6" font-size="12">แผนที่ย่อ ไม่ใช่สเกลจริง</text>
+  </svg>
+ </div>
+</header>
+
+<nav><div class="scroll" id="nav"><a href="#d1">27 ธ.ค.</a><a href="#d2">28</a><a href="#d3">29</a><a href="#d4">30</a><a href="#d5">31 ธ.ค.</a><a href="#d6">1 ม.ค.</a><a href="#d7">2 ม.ค.</a><a href="#book">ต้องจอง</a><a href="#pack">ของที่ต้องพก</a></div></nav>
+
+<section class="band alert">
+ <div class="wrap">
+  <div><h3>จองที่พักบึงกาฬคืน 31 ธ.ค. ตอนนี้เลย</h3><p>งาน BUENGKAN COUNTDOWN 2027 ริมโขง 29 ธ.ค.–2 ม.ค. ที่พักในเมืองเต็มเร็วมาก</p></div>
+  <div><h3>นครพนมมีงานไฟริมโขงถึง 31 ธ.ค.</h3><p>Nakhonphanom Winter Festival "เคียงดาว หนาวลม ชมโขง" 24–31 ธ.ค. มีอุโมงค์ไฟยาว ~500 ม.</p></div>
+  <div><h3>เช้าหนาว พกเสื้อกันหนาว</h3><p>ริมโขงตอนเช้ามีหมอก ลมแรงตอนค่ำ โดยเฉพาะบนหินสามวาฬกับงานเคาท์ดาวน์</p></div>
+ </div>
+</section>
+
+<main class="band"><div class="wrap">
+ <div class="days" id="days"></div>
+</div></main>
+
+<section class="band" style="background:var(--sky)" id="drive">
+ <div class="wrap">
+  <h2 class="sec">วันไหนขับหนักสุด</h2>
+  <p style="margin:0;color:var(--mute)">ระยะทางประมาณจาก Google Maps เส้นทางหลัก ไม่รวมแวะ</p>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band kram">
+ <div class="wrap two">
+  <div id="book"><h2 class="sec">ต้องจอง/เช็คก่อนไป</h2><ul class="todo" id="booklist"></ul></div>
+  <div id="pack"><h2 class="sec">ของที่ต้องพก</h2><ul class="todo" id="packlist"></ul>
+   <button class="reset" id="reset" type="button">ล้างติ๊กทั้งหมด</button></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <b>ที่มาข้อมูล (ค้นเมื่อ 15 ธ.ค. 2569)</b> — งาน/เวลา/ราคาอาจเปลี่ยน เช็คเพจทางการอีกครั้งก่อนออกเดินทาง
+  <ul>
+   <li><a href="https://www.naewna.com/n/?p=200407">แนวหน้า: BUENGKAN COUNTDOWN 2027 ถนนข้าวเม่าริมโขง 29 ธ.ค.–2 ม.ค.</a></li>
+   <li><a href="https://www.dailynews.co.th/news/5456551/">เดลินิวส์: Nakhonphanom Winter Festival ริมโขง</a></li>
+   <li><a href="https://www.thansettakij.com/lifestyle/travel-shopping/672386">ฐานเศรษฐกิจ: พืชสวนโลกอุดรธานี เวลาเปิด/ราคาบัตร</a></li>
+   <li><a href="https://travel.trueid.net/detail/N2BZZMY6Y072">TrueID: หินสามวาฬ รถเจ้าหน้าที่/เวลาเปิด</a></li>
+   <li><a href="https://www.thaiholidayguide.com/attraction/nakhon-phanom-walking-street/">ถนนคนเดินนครพนม</a> · <a href="https://www.grab.com/th/blog/%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9E%E0%B8%99%E0%B8%A1/">Grab: ที่เที่ยวนครพนม</a> · <a href="https://th.trip.com/guide/activity/things-to-do-in-sakon-nakhon.html">Trip.com: ที่เที่ยวสกลนคร</a></li>
+  </ul>
+ </div>
+</footer>
+
+<script>
+{
+const days=[
+ {id:'d1',d:'27',m:'อา ธ.ค.',title:'สารคาม → กาฬสินธุ์ → สกลนคร',drive:'~260 กม. · ขับ ~4 ชม.',km:260,stops:['msk','kls','shk','skn'],items:[
+  ['08:00','ออกจากมหาสารคาม','กินข้าวเช้าในเมืองก่อนออก'],
+  ['09:00','ผ่านตัวเมืองกาฬสินธุ์','แวะกาแฟ/เติมน้ำมัน'],
+  ['10:00','พิพิธภัณฑ์สิรินธร ภูกุ้มข้าว อ.สหัสขันธ์','ฟอสซิลไดโนเสาร์ใหญ่สุดในไทย ใช้เวลา ~2 ชม. · เช็คเวลาเปิดในเพจก่อน'],
+  ['12:30','ข้าวเที่ยงริมเขื่อนลำปาว','ปลาน้ำจืดร้านริมเขื่อน'],
+  ['16:30','ถึงสกลนคร เช็คอิน',''],
+  ['18:30','ไหว้พระธาตุเชิงชุม ตอนค่ำ','เปิดไฟสวย คนน้อยกว่ากลางวัน แล้วหาข้าวเย็นแถวตัวเมือง']],
+  tip:'สหัสขันธ์อยู่บนทางไปสกลพอดี ไม่ต้องอ้อม'},
+ {id:'d2',d:'28',m:'จ ธ.ค.',title:'สกลนคร → นครพนม',drive:'~95 กม. · ขับ ~1.5 ชม.',km:95,stops:['skn','npm'],items:[
+  ['07:30','เดินเล่นริมหนองหาร','หมอกเช้าหน้าหนาว ถ่ายรูปคู่'],
+  ['09:00','พระธาตุนารายณ์เจงเวง','ปราสาทขอมเล็กๆ ใกล้เมือง'],
+  ['10:30','ซื้อผ้าย้อมครามสกลนคร','เมืองผ้าคราม ซื้อผ้าพันคอคู่ไว้ใส่หน้าหนาว'],
+  ['12:00','ข้าวเที่ยง + คาเฟ่ในสกล',''],
+  ['15:30','ถึงนครพนม เช็คอินโรงแรมริมโขง','ขอห้องวิวโขงถ้าได้'],
+  ['18:00','งาน Nakhonphanom Winter Festival','อุโมงค์ไฟ ~500 ม. + จุดเช็คอิน 9 จุดริมโขง (24–31 ธ.ค.)']],
+  tip:'วันนี้ขับน้อย พักให้หายเหนื่อยจากวันแรก'},
+ {id:'d3',d:'29',m:'อ ธ.ค.',title:'นครพนม เต็มวัน',drive:'ในเมือง',km:15,stops:['npm'],items:[
+  ['06:30','ดูพระอาทิตย์ขึ้นหลังภูเขาฝั่งลาว','เดิน/ปั่นจักรยานเลียบโขง'],
+  ['08:00','ข้าวเช้าแบบเวียดนาม','ไข่กระทะ ขนมปังเวียดนาม ข้าวเปียก'],
+  ['09:30','ลานพญาศรีสัตตนาคราช','องค์พญานาคทองเหลืองใหญ่สุดในอีสาน'],
+  ['10:30','หอนาฬิกาอนุสรณ์เวียดนาม + วัดโอกาสศรีบัวบาน',''],
+  ['14:00','บ้านลุงโฮ (บ้านนาจอก)','บ้านโฮจิมินห์ ชุมชนเวียดนาม'],
+  ['17:30','นั่งร้านริมโขงดูพระอาทิตย์ตก','ค่ำเดินงานไฟริมโขงอีกรอบได้']],
+  tip:'นครพนมมีพระธาตุประจำวันเกิดครบ 7 วัน — ลองตามไหว้ของวันเกิดตัวเองกับแฟน'},
+ {id:'d4',d:'30',m:'พ ธ.ค.',title:'ธาตุพนม + เรณูนคร',drive:'~110 กม. ไป-กลับ',km:110,stops:['npm','tpn'],items:[
+  ['08:00','ขับลงใต้ไปธาตุพนม','~1 ชม.'],
+  ['09:00','ไหว้พระธาตุพนม','ปูชนียสถานสำคัญที่สุดของนครพนม ไปเช้าก่อนคนเยอะ'],
+  ['11:00','บ้านเรณูนคร หมู่บ้านผู้ไท','ผ้าทอผู้ไท ข้าวเที่ยงแถวนี้'],
+  ['14:00','ขับกลับนครพนม พักผ่อน',''],
+  ['18:00','คืนสุดท้ายที่นครพนม','ไปงานไฟอีกรอบ หรือดินเนอร์ริมโขงแบบชิลๆ']],
+  tip:'ถนนคนเดินหน้าพระธาตุพนมมีแค่ศุกร์–เสาร์ วันพุธไม่มี'},
+ {id:'d5',d:'31',m:'พฤ ธ.ค.',title:'เลียบโขงขึ้นบึงกาฬ · เคาท์ดาวน์',drive:'~180 กม. · ขับ ~3 ชม. (ทาง 212)',km:180,stops:['npm','hsw','bkn'],items:[
+  ['07:00','ออกจากนครพนม ขับเลียบโขงขึ้นเหนือ','วิวสวยทั้งทาง'],
+  ['10:00','หินสามวาฬ อ.บุ่งคล้า (อยู่บนทางผ่าน)','ลงชื่อที่ศูนย์บริการภูสิงห์ ขึ้นรถเจ้าหน้าที่ ~500 บ./คัน ≤8 คน · เปิด 05:30–17:00'],
+  ['13:00','ข้าวเที่ยงในบุ่งคล้า/บึงกาฬ',''],
+  ['15:00','เช็คอินบึงกาฬ งีบเก็บแรง',''],
+  ['19:00','BUENGKAN COUNTDOWN 2027','ถนนข้าวเม่าริมโขง แสงสี คอนเสิร์ต ไปก่อนเพื่อหาที่จอด']],
+  tip:'ช่วงปีใหม่คนแห่ขึ้นหินสามวาฬ ไปช่วงสายจะคิวสั้นกว่าตอนเช้ามืด'},
+ {id:'d6',d:'1',m:'ศ ม.ค.',title:'ปีใหม่ที่บึงกาฬ · ภูทอก',drive:'~90 กม. ไป-กลับ',km:90,stops:['bkn','ptk'],items:[
+  ['ตื่นสาย','นอนพักหลังเคาท์ดาวน์','หรือสายโหด: กลับไปดูพระอาทิตย์แรกของปีที่หินสามวาฬ (ออกตี 4)'],
+  ['11:00','ข้าวสาย/บรันช์ริมโขง',''],
+  ['13:30','ภูทอก วัดเจติยาคีรีวิหาร อ.ศรีวิไล','สะพานไม้เดินวนรอบเขา ใส่รองเท้าผ้าใบ เผื่อเวลา 2–3 ชม.'],
+  ['17:00','ทะเลสาบบึงโขงหลง ดูพระอาทิตย์ตก','ถ้ายังมีแรง'],
+  ['19:00','งานเคาท์ดาวน์ริมโขงคืนที่ 2','เดินเล่นกินของ คนน้อยกว่าคืน 31']],
+  tip:'บันไดภูทอกค่อนข้างชัน ทำบุญขอพรปีใหม่ด้วยกันได้'},
+ {id:'d7',d:'2',m:'ส ม.ค.',title:'บึงกาฬ → พืชสวนโลกอุดรฯ → สารคาม',drive:'~400 กม. · ขับ ~6 ชม.',km:400,stops:['bkn','udn','msk'],items:[
+  ['07:30','ออกจากบึงกาฬ','~3 ชม. ถึงอุดรฯ'],
+  ['10:30','มหกรรมพืชสวนโลก อุดรธานี (หนองแด)','เปิด 08:00–20:00 บัตร ~199 บ. มีรถรางฟรี · สวนนานาชาติ 32 สวน'],
+  ['15:00','ข้าวเที่ยงช้าในอุดรฯ',''],
+  ['16:00','ขับกลับมหาสารคาม','~2.5–3 ชม.'],
+  ['19:00','ถึงบ้าน','']],
+  tip:'วันนี้เหนื่อยสุด สลับกันขับ ถ้าไม่ไหวตัดพืชสวนโลกแล้ววิ่งกลับตรง'}
+];
+const P={msk:[114,392,'มหาสารคาม','r'],kls:[147,354,'กาฬสินธุ์','r'],shk:[150,311,'สหัสขันธ์','r'],skn:[247,242,'สกลนคร','l'],npm:[340,206,'นครพนม','l'],tpn:[336,275,'ธาตุพนม','l'],hsw:[222,104,'หินสามวาฬ','r'],bkn:[172,60,'บึงกาฬ','l'],ptk:[184,86,'ภูทอก','r'],udn:[36,206,'อุดรธานี','r']};
+const book=[['ด่วน','ที่พักบึงกาฬ 31 ธ.ค.–2 ม.ค. (2 คืน)','ช่วงงานเคาท์ดาวน์ เต็มเร็ว'],['','ที่พักนครพนม 28–31 ธ.ค. (3 คืน)','ห้องวิวโขงจะดีมาก'],['','ที่พักสกลนคร 27 ธ.ค. (1 คืน)',''],['','บัตรพืชสวนโลกอุดรฯ','ซื้อออนไลน์ล่วงหน้าได้'],['','เช็ครถก่อนเดินทาง','ยาง น้ำมันเครื่อง แบต ไกลรวม ~1,250 กม.'],['','เช็คเพจงานไฟนครพนม + บึงกาฬ','กำหนดการคอนเสิร์ต/ปิดถนน'],['','เช็คเวลาเปิดพิพิธภัณฑ์สิรินธร','']];
+const pack=[['','เสื้อกันหนาว + ผ้าพันคอ','เช้า-ค่ำริมโขงลมแรง'],['','รองเท้าผ้าใบ','ภูทอก/หินสามวาฬ'],['','ไฟฉาย/powerbank',''],['','ยาประจำตัว ยาแก้เมารถ',''],['','เงินสด','ร้านริมทาง/ตลาด บางร้านไม่รับโอน'],['','ขาตั้งกล้องเล็ก','ถ่ายรูปคู่ หินสามวาฬ + งานไฟ'],['','บัตรประชาชน ใบขับขี่','']];
+const KEY='isan-trip-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const li=(k,[t,a,n])=>`<li><label><input type="checkbox" id="${k}" ${done[k]?'checked':''}><span class="t">${t}</span><div>${a}${n?`<span class="n">${n}</span>`:''}</div></label></li>`;
+document.getElementById('days').innerHTML=days.map(x=>`<article class="day" id="${x.id}"><div class="date"><b>${x.d}</b><span>${x.m}</span><div class="prog"><i id="p-${x.id}"></i></div></div><div><h2>${x.title}</h2><span class="drive">${x.drive}</span><ul class="todo">${x.items.map((it,i)=>li(x.id+'-'+i,it)).join('')}</ul>${x.tip?`<div class="tip">${x.tip}</div>`:''}</div></article>`).join('');
+document.getElementById('booklist').innerHTML=book.map((b,i)=>li('b-'+i,b)).join('');
+document.getElementById('packlist').innerHTML=pack.map((b,i)=>li('k-'+i,b)).join('');
+const max=Math.max(...days.map(x=>x.km));
+document.getElementById('bars').innerHTML=days.map(x=>`<div class="bar"><span>${x.d} ${x.m.split(' ')[1]}</span><div style="width:${x.km/max*100}%"></div><span>${x.km} กม.</span></div>`).join('');
+document.getElementById('stops').innerHTML=Object.entries(P).map(([k,[x,y,n,s]])=>`<g class="stop" data-k="${k}"><circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#e2a422" stroke-width="3"/><text x="${s=='l'?x-12:x+12}" y="${y+5}" text-anchor="${s=='l'?'end':'start'}" fill="#fff" font-size="15" font-weight="600">${n}</text></g>`).join('');
+const prog=()=>days.forEach(x=>{const n=x.items.length,c=x.items.filter((_,i)=>done[x.id+'-'+i]).length;document.getElementById('p-'+x.id).style.width=c/n*100+'%'});
+prog();
+document.addEventListener('change',e=>{if(e.target.type!='checkbox')return;done[e.target.id]=e.target.checked;save();prog()});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.todo input').forEach(i=>i.checked=false);prog()});
+const light=d=>{document.querySelectorAll('.stop').forEach(g=>g.classList.toggle('on',!!d&&d.stops.includes(g.dataset.k)));document.querySelectorAll('.day').forEach(a=>a.classList.toggle('on',!!d&&a.id==d.id))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)light(days.find(x=>x.id==e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.day').forEach(a=>io.observe(a));
+document.getElementById('stops').addEventListener('click',e=>{const g=e.target.closest('.stop');if(!g)return;const d=days.find(x=>x.stops.includes(g.dataset.k));if(d)document.getElementById(d.id).scrollIntoView({behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
