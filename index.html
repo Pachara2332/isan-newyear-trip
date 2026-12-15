@@ -111,6 +111,34 @@ ul.todo{list-style:none;margin:0;padding:0}
 .rcpt small span{white-space:nowrap}
 .sum{margin-top:12px;display:grid;gap:2px}
 .sum .tot{font-family:Sriracha,cursive;font-size:clamp(24px,4vw,30px);color:var(--red);border-top:2px solid var(--ink);padding-top:8px;margin-top:6px}
+.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin-top:16px}
+.wstat{background:#fff;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.1);font-size:14px;color:var(--mute)}
+.wstat b{display:block;font-family:Sriracha,cursive;font-weight:400;font-size:26px;color:var(--ink);line-height:1.2}
+.wstat.neg b{color:var(--red)}
+.meter{height:6px;background:rgba(0,0,0,.08);margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--pen)}
+.meter.over i{background:var(--red)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,3vw,28px);align-items:start}
+.wgrid .rcpt,.rcpt.wlog{max-width:none;margin:18px 0 0;transform:none}
+.wform{display:grid;gap:10px}
+.fld{display:grid;gap:2px;font-size:15px;color:var(--mute)}
+.fld input,.fld select,#wfilter{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:4px 8px 5px 7px;padding:8px 10px;min-height:44px;width:100%}
+#wfilter{width:auto;flex:none}
+.fld input:focus-visible,.fld select:focus-visible,#wfilter:focus-visible{outline:3px solid var(--pen);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:10px 6px;font-family:Sriracha,cursive;cursor:pointer;min-height:44px}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--pen);outline-offset:-3px}
+.wform.in .out{display:none}
+.wbtn{display:flex;flex-wrap:wrap;gap:8px}
+.wbtn .reset{margin-top:4px}
+.wc{margin-top:8px}
+b.in{color:#2f7d6d}
+.act{display:flex;gap:6px;margin-top:4px}
+.act button{font:inherit;font-size:14px;background:none;border:1.5px solid #b9b2a3;border-radius:4px;padding:4px 14px;min-height:36px;cursor:pointer;color:var(--ink)}
+.act button:focus-visible{outline:3px solid var(--pen)}
 .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(22px,4vw,44px);padding-top:10px}
 .post{background:#fbe98a;padding:26px 22px 22px;box-shadow:0 2px 3px rgba(0,0,0,.1),0 14px 22px -10px rgba(0,0,0,.25);transform:rotate(-1deg);position:relative}
 .post.pink{background:#f8c9cf;transform:rotate(1.2deg)}
@@ -148,7 +176,7 @@ button.reset:focus-visible{outline:3px solid var(--pen)}
  </section>
 </div>
 
-<nav><div class="scroll"><a href="#route">เส้นทาง</a><a href="#d1">27</a><a href="#d2">28</a><a href="#d3">29</a><a href="#d4">30</a><a href="#d5">31</a><a href="#d6">1 ม.ค.</a><a href="#d7">2 ม.ค.</a><a href="#budget">งบ</a><a href="#lists">ต้องจอง/พก</a></div></nav>
+<nav><div class="scroll"><a href="#route">เส้นทาง</a><a href="#d1">27</a><a href="#d2">28</a><a href="#d3">29</a><a href="#d4">30</a><a href="#d5">31</a><a href="#d6">1 ม.ค.</a><a href="#d7">2 ม.ค.</a><a href="#budget">งบ</a><a href="#wallet">กระเป๋าเงิน</a><a href="#lists">ต้องจอง/พก</a></div></nav>
 
 <div class="book">
  <section class="page maprow" id="route">
@@ -182,11 +210,42 @@ button.reset:focus-visible{outline:3px solid var(--pen)}
  </section>
 
  <section class="page" id="budget">
-  <h2>งบทริป (2 คน)</h2>
-  <p class="scribble" style="margin:4px 0 0">รวมกิน เที่ยว ห้องพัก น้ำมัน · นครพนมนอนบ้านเรา ไม่เสียค่าห้อง · ราคาประมาณ</p>
+  <h2>งบทริป 5,500 บาท (2 คน)</h2>
+  <p class="scribble" style="margin:4px 0 0">รวมกิน เที่ยว ห้องพัก น้ำมัน · นครพนมนอนกินบ้านเรา · เน้นที่เที่ยวฟรี · ราคาประมาณ</p>
   <div class="rcpt">
    <ul id="budgetlist"></ul>
    <div class="sum" id="budgetsum"></div>
+  </div>
+ </section>
+
+ <section class="page" id="wallet">
+  <h2>กระเป๋าเงินทริป</h2>
+  <p class="scribble" style="margin:4px 0 0">ออมก่อนเที่ยว · จดทุกบาทที่จ่าย · จบทริปรู้เลยใครต้องโอนให้ใคร</p>
+  <div class="wstats" id="wstats"></div>
+  <div class="wgrid">
+   <form class="rcpt wform" id="wform" autocomplete="off">
+    <div class="seg" role="radiogroup" aria-label="ประเภทรายการ">
+     <label><input type="radio" name="t" value="out" checked><span>จ่ายเงิน</span></label>
+     <label><input type="radio" name="t" value="in"><span>ใส่เงินกองกลาง</span></label>
+    </div>
+    <label class="fld">จำนวนเงิน (บาท)<input name="amt" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+    <label class="fld out">หมวด<select name="cat"></select></label>
+    <label class="fld"><span class="wholbl">ใครจ่าย</span><select name="who"></select></label>
+    <label class="fld out">ของใคร<select name="to"><option value="both">หารสองคน</option><option value="t">ของพี่ตะวันคนเดียว</option><option value="m">ของน้องมิ่งคนเดียว</option></select></label>
+    <label class="fld">วัน<select name="day"></select></label>
+    <label class="fld">โน้ต<input name="note" maxlength="80" placeholder="เช่น ข้าวเปียกเส้นเช้า"></label>
+    <div class="wbtn"><button class="reset" type="submit" id="wsave">บันทึก</button><button class="reset" type="button" id="wcancel" hidden>ยกเลิกแก้ไข</button></div>
+   </form>
+   <div>
+    <div class="rcpt" id="wsettle"></div>
+    <div class="rcpt"><b>ใช้จริงเทียบงบ</b><div id="wcats"></div></div>
+   </div>
+  </div>
+  <div class="rcpt wlog">
+   <div class="ln"><b>รายการ</b><i></i><select id="wfilter" aria-label="กรองตามวัน"></select></div>
+   <ul id="wlist"></ul>
+   <div class="wbtn"><button class="reset" type="button" id="wexport">คัดลอกข้อมูลส่งอีกเครื่อง</button><button class="reset" type="button" id="wimport">รวมข้อมูลจากอีกเครื่อง</button><button class="reset" type="button" id="wclear">ลบรายการทั้งหมด</button></div>
+   <small>ข้อมูลเก็บในเครื่องนี้ ถ้าจดกันคนละเครื่อง กดคัดลอกแล้วส่งทาง LINE ให้อีกคนกด "รวมข้อมูล" · รายการที่แก้ทีหลังจะทับของเก่า · ลบแล้วต้องลบทั้งสองเครื่อง</small>
   </div>
  </section>
 
@@ -269,8 +328,8 @@ const P={msk:[114,392,'มหาสารคาม','r'],kls:[147,354,'กาฬ
 const book=[['ด่วน!','โรงแรมในเมืองบึงกาฬ 31 ธ.ค. (1 คืน)','เต็มเร็ว เอาที่เดินไปถนนข้าวเม่าได้'],['','โรงแรมในเมืองสกลนคร 27 ธ.ค. + 1 ม.ค.','มีที่จอดมอไซในร่ม'],['','บอกที่บ้านนครพนม 28–31 ธ.ค.','พาแฟนไปนอนบ้าน 3 คืน'],['','เช็คมอไซ','ยาง เบรก โซ่ น้ำมันเครื่อง ไฟ'],['','พ.ร.บ./ภาษี/ใบขับขี่ ยังไม่หมดอายุ','ด่านปีใหม่ตรวจเยอะ'],['','เช็คเพจงานไฟนครพนม + บึงกาฬ','กำหนดการ/ปิดถนน'],['','เช็คเวลาเปิดพิพิธภัณฑ์สิรินธร','']];
 const pack=[['','หมวกกันน็อกเต็มใบ 2 ใบ','ลมเย็น+ฝุ่น'],['','แจ็คเก็ตกันลม ถุงมือ ผ้าบัฟ','ลมตีหนาวมาก'],['','ของสะท้อนแสง',''],['','เสื้อกันฝน + ถุงกันน้ำ',''],['','เป้เล็ก/ตะกร้าท้าย + สายรัด','ของน้อยๆ ฝากบางส่วนไว้บ้านได้'],['','รองเท้าผ้าใบหุ้มข้อ','ขี่ + เดินภูทอก'],['','powerbank + ที่จับมือถือ',''],['','ยาประจำตัว',''],['','เงินสด','บางร้านไม่รับโอน'],['','ขาตั้งกล้องเล็ก','รูปคู่!'],['','บัตรประชาชน ใบขับขี่','']];
 const credits=[['mekong','Mekong River in Nakhon Phanom','Oat','Public domain','https://commons.wikimedia.org/wiki/File:Mekong_River_in_Nakhon_Phanom.jpg'],['phanom','Phra That Phanom 06','Kittipong khunnen','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Phra_That_Phanom_06.jpg'],['phutok2','Wat Phu Tok','Carly 64','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Wat_Phu_Tok.jpg'],['phutok','Bridge around Wat Phu Tok','Erwannjacquin','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Bridge_around_what_phu_tok,_october_2014.JPG'],['nonghan','Nong Han Lake','nakhon100','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Nong_Han_Lake_(2499138321).jpg'],['clock','Clock tower at Nakhon Phanom','wayne77','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Clock_tower_at_Nakhon_Phanom_-_panoramio.jpg']];
-const budget=[['27 ธ.ค.','สารคาม → สกลฯ',1000,700,100,200,'โรงแรมสกลฯ · ค่าเข้าพิพิธภัณฑ์สิรินธร'],['28 ธ.ค.','สกลฯ → บ้าน',0,700,500,100,'ผ้าย้อมครามสกลฯ'],['29 ธ.ค.','นครพนมในเมือง',0,700,300,50,'ของกินงานไฟริมโขง'],['30 ธ.ค.','ธาตุพนม + เรณู',0,700,300,100,'ผ้า/ของฝากเรณูนคร'],['31 ธ.ค.','→ บึงกาฬ',1500,800,800,200,'ห้องคืนเคาท์ดาวน์แพงขึ้น · รถหินสามวาฬ ~500 ต่อคัน หารคนอื่นได้'],['1 ม.ค.','ภูทอก → สกลฯ',1000,700,100,200,'โรงแรมสกลฯ · ทำบุญภูทอก'],['2 ม.ค.','สกลฯ → สารคาม',0,600,0,200,'']];
-const RESERVE=1250;
+const budget=[['27 ธ.ค.','สารคาม → สกลฯ',500,400,0,200,'เกสต์เฮาส์/ห้องพัดลมในเมืองสกลฯ · เช็คค่าเข้าพิพิธภัณฑ์สิรินธรก่อน'],['28 ธ.ค.','สกลฯ → บ้าน',0,250,0,100,'กินข้าวบ้าน · ผ้าครามดูอย่างเดียว'],['29 ธ.ค.','นครพนมในเมือง',0,250,100,50,'งานไฟริมโขงเข้าฟรี · ขนมในงาน'],['30 ธ.ค.','ธาตุพนม + เรณู',0,250,0,100,'ธาตุพนม/เรณูเข้าฟรี · ห่อข้าวจากบ้าน'],['31 ธ.ค.','→ บึงกาฬ',800,400,200,200,'ห้องคืนเคาท์ดาวน์ ต้องจองตอนนี้ถึงได้ราคานี้ · รถหินสามวาฬ ~500/คัน ต้องหารคนอื่น ไม่งั้นข้าม'],['1 ม.ค.','ภูทอก → สกลฯ',500,400,0,200,'ภูทอกเข้าฟรี · เกสต์เฮาส์สกลฯ'],['2 ม.ค.','สกลฯ → สารคาม',0,250,0,150,'']];
+const RESERVE=200;
 const KEY='isan-trip-v1';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
@@ -285,9 +344,57 @@ $('credits').innerHTML=credits.map(([,t,a,l,u])=>`<li><a href="${u}">${t}</a> �
 const baht=n=>n.toLocaleString('th-TH');
 $('budgetlist').innerHTML=budget.map(([d,w,r,f,x,g,n])=>`<li><div class="ln"><b>${d}</b><span class="w">${w}</span><i></i><b>${baht(r+f+x+g)}</b></div><small><span>ห้อง ${r?baht(r):'นอนบ้าน'}</span> · <span>กิน ${baht(f)}</span> · <span>เที่ยว/ช้อป ${baht(x)}</span> · <span>น้ำมัน ${baht(g)}</span>${n?'<br>'+n:''}</small></li>`).join('');
 const cat=i=>budget.reduce((a,b)=>a+b[i],0);
-const rows=[['ห้องพัก 3 คืน',cat(2)],['กิน',cat(3)],['เที่ยว/ช้อป',cat(4)],['น้ำมัน ~1,000 กม.',cat(5)],['สำรอง (ยางรั่ว ฝนตก ของฝาก)',RESERVE]];
+const rows=[['ห้องพัก 3 คืน',cat(2)],['กิน',cat(3)],['เที่ยว/ช้อป',cat(4)],['น้ำมัน ~1,000 กม.',cat(5)],['สำรอง (ยางรั่ว/ฉุกเฉิน)',RESERVE]];
 const total=rows.reduce((a,r)=>a+r[1],0);
 $('budgetsum').innerHTML=rows.map(([t,v])=>`<div class="ln"><span>${t}</span><i></i><b>${baht(v)}</b></div>`).join('')+`<div class="ln tot"><span>รวม</span><i></i><span>${baht(total)} บาท</span></div><small>ตกคนละ ~${baht(total/2)} บาท</small>`;
+{
+const WK='isan-wallet-v1';
+const WHO={pot:'กองกลาง',t:'พี่ตะวัน',m:'น้องมิ่ง'};
+const CATS=[['room','ห้องพัก',cat(2)],['food','กิน',cat(3)],['fun','เที่ยว/ช้อป',cat(4)],['fuel','น้ำมัน',cat(5)],['etc','อื่นๆ/สำรอง',RESERVE]];
+const DAYS=[['pre','ก่อนทริป'],...budget.map((b,i)=>['d'+(i+1),b[0]]),['post','หลังทริป']];
+const dayName=k=>(DAYS.find(d=>d[0]==k)||DAYS[0])[1];
+const catName=k=>(CATS.find(c=>c[0]==k)||CATS[4])[1];
+const r2=n=>Math.round(n*100)/100;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ok=e=>!!e&&typeof e.id=='string'&&/^[\w-]{1,40}$/.test(e.id)&&Number.isFinite(e.amt)&&e.amt>0&&DAYS.some(d=>d[0]==e.day)&&(e.t=='in'?(e.who=='t'||e.who=='m'):e.t=='out'&&!!WHO[e.who]&&CATS.some(c=>c[0]==e.cat)&&['both','t','m'].includes(e.to));
+let W=[];try{const a=JSON.parse(localStorage.getItem(WK));if(Array.isArray(a))W=a.filter(ok)}catch(e){}
+const wsave=()=>{try{localStorage.setItem(WK,JSON.stringify(W))}catch(e){}};
+const f=$('wform');let edit=null;
+f.cat.innerHTML=CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+f.day.innerHTML=DAYS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('wfilter').innerHTML='<option value="">ทุกวัน</option>'+f.day.innerHTML;
+const today=()=>{const n=new Date(),i=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,11,27))/864e5);return i<0?'pre':i>6?'post':'d'+(i+1)};
+const mode=()=>{const isIn=f.t.value=='in',cur=f.who.value;f.classList.toggle('in',isIn);f.who.innerHTML=Object.entries(WHO).filter(([k])=>!(isIn&&k=='pot')).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');if([...f.who.options].some(o=>o.value==cur))f.who.value=cur;f.querySelector('.wholbl').textContent=isIn?'ใครใส่':'ใครจ่าย'};
+const blank=()=>{f.reset();edit=null;$('wsave').textContent='บันทึก';$('wcancel').hidden=true;f.day.value=today();mode()};
+const draw=()=>{
+ const s=fn=>r2(W.reduce((a,e)=>a+(fn(e)||0),0));
+ const inn=p=>s(e=>e.t=='in'&&e.who==p&&e.amt);
+ const paid=p=>s(e=>e.t=='out'&&e.who==p&&e.amt);
+ const share=p=>s(e=>e.t=='out'&&(e.to=='both'?e.amt/2:e.to==p?e.amt:0));
+ const saved=r2(inn('t')+inn('m')),spent=s(e=>e.t=='out'&&e.amt),pot=r2(saved-paid('pot'));
+ const net={t:r2(inn('t')+paid('t')-share('t')),m:r2(inn('m')+paid('m')-share('m'))};
+ const pct=(a,b)=>b>0?Math.min(100,a/b*100):0;
+ $('wstats').innerHTML=[['กองกลางเหลือ',pot,pot<0,''],['ออมเข้ากองกลางแล้ว',saved,false,`<div class="meter"><i style="width:${pct(saved,total)}%"></i></div>เป้า ${baht(total)}`],['ใช้ไปแล้ว',spent,spent>total,`<div class="meter${spent>total?' over':''}"><i style="width:${pct(spent,total)}%"></i></div>จากงบ ${baht(total)}`],['งบเหลือ',r2(total-spent),spent>total,'']].map(([t,v,neg,x])=>`<div class="wstat${neg?' neg':''}">${t}<b>${baht(v)}</b>${x}</div>`).join('');
+ const z=v=>Math.abs(v)<0.01;
+ const [a,b]=net.t>=net.m?['t','m']:['m','t'];
+ const msg=!W.length?'ยังไม่มีรายการ เริ่มจากใส่เงินกองกลาง หรือจดรายจ่ายแรกได้เลย':pot<-0.009?`กองกลางติดลบ ${baht(-pot)} บาท แปลว่าจดจ่ายจากกองกลางเกินเงินที่ใส่ไว้ ใส่เงินเพิ่ม หรือแก้เป็นคนที่จ่ายจริง`:z(net.t)&&z(net.m)?'เคลียร์กันพอดี ไม่มีใครติดใคร':net[b]>=0?`แบ่งกองกลางที่เหลือ: ${WHO.t}ได้ ${baht(net.t)} · ${WHO.m}ได้ ${baht(net.m)}`:`${WHO[b]}โอนให้${WHO[a]} ${baht(-net[b])} บาท`+(pot>0.009?` แล้วกองกลางที่เหลือ ${baht(pot)} ให้${WHO[a]}`:'');
+ $('wsettle').innerHTML='<b>จบทริป ใครติดใคร</b>'+['t','m'].map(p=>`<div class="ln"><span>${WHO[p]} ใส่+จ่ายไป</span><i></i><span>${baht(r2(inn(p)+paid(p)))}</span></div><div class="ln"><span>ส่วนของ${WHO[p]}</span><i></i><span>${baht(share(p))}</span></div>`).join('')+`<p class="psst" style="font-size:17px">${msg}</p>`;
+ $('wcats').innerHTML=CATS.map(([k,n,bud])=>{const u=s(e=>e.t=='out'&&e.cat==k&&e.amt);return `<div class="wc"><div class="ln"><span>${n}</span><i></i><span>${baht(u)} / ${baht(bud)}</span></div><div class="meter${u>bud?' over':''}"><i style="width:${pct(u,bud)}%"></i></div></div>`}).join('');
+ const fd=$('wfilter').value,L=W.filter(e=>!fd||e.day==fd).sort((x,y)=>y.at-x.at);
+ $('wlist').innerHTML=L.length?L.map(e=>`<li><div class="ln"><b>${dayName(e.day)}</b><span class="w">${e.t=='in'?'ใส่กองกลาง':catName(e.cat)}</span><i></i><b class="${e.t}">${e.t=='in'?'+':'−'}${baht(e.amt)}</b></div><small>${e.t=='in'?WHO[e.who]+'ใส่':WHO[e.who]+'จ่าย · '+(e.to=='both'?'หารสองคน':'ของ'+WHO[e.to])}${e.note?' · '+esc(e.note):''}</small><div class="act"><button type="button" data-ed="${e.id}">แก้</button><button type="button" data-del="${e.id}">ลบ</button></div></li>`).join(''):'<li><small>ยังไม่มีรายการ</small></li>';
+};
+f.addEventListener('change',e=>{if(e.target.name=='t')mode()});
+f.addEventListener('submit',e=>{e.preventDefault();const amt=r2(parseFloat(f.amt.value));if(!(amt>0))return;const isIn=f.t.value=='in',now=Date.now(),old=W.find(w=>w.id==edit);const x={id:old?old.id:now.toString(36)+Math.random().toString(36).slice(2,6),t:isIn?'in':'out',amt,cat:isIn?'':f.cat.value,who:f.who.value,to:isIn?'':f.to.value,day:f.day.value,note:f.note.value.trim().slice(0,80),at:old?old.at:now,up:now};W=old?W.map(w=>w.id==old.id?x:w):[...W,x];wsave();blank();draw()});
+$('wcancel').addEventListener('click',blank);
+$('wfilter').addEventListener('change',draw);
+$('wlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ed||b.dataset.del,x=W.find(w=>w.id==id);if(!x)return;
+ if(b.dataset.del){if(confirm(`ลบ "${x.t=='in'?'ใส่กองกลาง':catName(x.cat)} ${baht(x.amt)} บาท"?`)){W=W.filter(w=>w.id!=id);wsave();if(edit==id)blank();draw()}return}
+ edit=id;f.t.value=x.t;mode();f.amt.value=x.amt;if(x.t=='out'){f.cat.value=x.cat;f.to.value=x.to}f.who.value=x.who;f.day.value=x.day;f.note.value=x.note||'';$('wsave').textContent='บันทึกแก้ไข';$('wcancel').hidden=false;f.scrollIntoView({block:'start'});f.amt.focus()});
+$('wexport').addEventListener('click',async()=>{const txt=JSON.stringify(W);try{await navigator.clipboard.writeText(txt);alert(`คัดลอก ${W.length} รายการแล้ว วางส่งให้อีกคนทาง LINE ได้เลย`)}catch(e){prompt('คัดลอกข้อความนี้ไปส่ง',txt)}});
+$('wimport').addEventListener('click',()=>{const t=prompt('วางข้อความที่คัดลอกมาจากอีกเครื่อง');if(!t)return;let a;try{a=JSON.parse(t)}catch(e){a=null}if(!Array.isArray(a)){alert('ข้อความไม่ถูกต้อง ลองคัดลอกใหม่');return}let add=0,upd=0,bad=0;a.forEach(x=>{if(!ok(x)){bad++;return}const y={id:x.id,t:x.t,amt:r2(x.amt),cat:x.t=='in'?'':x.cat,who:x.who,to:x.t=='in'?'':x.to,day:x.day,note:String(x.note||'').slice(0,80),at:Number(x.at)||Date.now(),up:Number(x.up)||0};const i=W.findIndex(w=>w.id==y.id);if(i<0){W.push(y);add++}else if(y.up>(W[i].up||0)){W[i]=y;upd++}});wsave();draw();alert(`เพิ่ม ${add} · อัปเดต ${upd}`+(bad?` · ข้าม ${bad} ที่ไม่ถูกต้อง`:''))});
+$('wclear').addEventListener('click',()=>{if(!W.length)return;if(confirm(`ลบรายการเงินทั้งหมด ${W.length} รายการ? กู้คืนไม่ได้ (กดคัดลอกข้อมูลเก็บไว้ก่อนได้)`)){W=[];wsave();blank();draw()}});
+blank();draw();
+}
 const max=Math.max(...days.map(x=>x.km));
 $('bars').innerHTML=days.map(x=>`<div class="bar${x.home?' home':''}"><span>${x.d} ${x.m.split(' · ')[1].slice(0,3)}.</span><div style="width:${x.km/max*100}%"></div><span>${x.km} กม.</span></div>`).join('');
 $('stops').innerHTML=Object.entries(P).map(([k,[x,y,n,s]])=>`<g class="stop" data-k="${k}"><circle cx="${x}" cy="${y}" r="${k=='npm'?9:6}" fill="${k=='npm'?'#c4313b':'#f7f3ea'}" stroke="#23262e" stroke-width="2.2"/><text x="${s=='l'?x-14:x+12}" y="${y+6}" text-anchor="${s=='l'?'end':'start'}" fill="${k=='npm'?'#c4313b':'#23262e'}" font-size="${k=='npm'?20:17}">${n}</text></g>`).join('');
