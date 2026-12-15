@@ -100,6 +100,17 @@ ul.todo{list-style:none;margin:0;padding:0}
 .bar div{height:12px;background:var(--pen);border-radius:2px 8px 3px 6px}
 .bar.home div{background:#4f9d8f}
 
+.rcpt{background:#fff;max-width:560px;margin:18px auto 0;padding:24px clamp(16px,4vw,28px) 20px;box-shadow:0 2px 3px rgba(0,0,0,.1),0 14px 22px -10px rgba(0,0,0,.25);transform:rotate(.5deg);border-top:2px dashed #bbb}
+.rcpt ul{list-style:none;margin:0;padding:0}
+.rcpt li{padding:8px 0;border-bottom:1px dashed #ddd}
+.ln{display:flex;gap:8px;align-items:baseline}
+.ln i{flex:1;border-bottom:2px dotted #b9b2a3;min-width:12px}
+.ln b{font-weight:600;white-space:nowrap}
+.ln .w{color:var(--pen);font-family:Sriracha,cursive}
+.rcpt small{display:block;color:var(--mute);font-size:14px;line-height:1.5}
+.rcpt small span{white-space:nowrap}
+.sum{margin-top:12px;display:grid;gap:2px}
+.sum .tot{font-family:Sriracha,cursive;font-size:clamp(24px,4vw,30px);color:var(--red);border-top:2px solid var(--ink);padding-top:8px;margin-top:6px}
 .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(22px,4vw,44px);padding-top:10px}
 .post{background:#fbe98a;padding:26px 22px 22px;box-shadow:0 2px 3px rgba(0,0,0,.1),0 14px 22px -10px rgba(0,0,0,.25);transform:rotate(-1deg);position:relative}
 .post.pink{background:#f8c9cf;transform:rotate(1.2deg)}
@@ -137,7 +148,7 @@ button.reset:focus-visible{outline:3px solid var(--pen)}
  </section>
 </div>
 
-<nav><div class="scroll"><a href="#route">เส้นทาง</a><a href="#d1">27</a><a href="#d2">28</a><a href="#d3">29</a><a href="#d4">30</a><a href="#d5">31</a><a href="#d6">1 ม.ค.</a><a href="#d7">2 ม.ค.</a><a href="#lists">ต้องจอง/พก</a></div></nav>
+<nav><div class="scroll"><a href="#route">เส้นทาง</a><a href="#d1">27</a><a href="#d2">28</a><a href="#d3">29</a><a href="#d4">30</a><a href="#d5">31</a><a href="#d6">1 ม.ค.</a><a href="#d7">2 ม.ค.</a><a href="#budget">งบ</a><a href="#lists">ต้องจอง/พก</a></div></nav>
 
 <div class="book">
  <section class="page maprow" id="route">
@@ -167,6 +178,15 @@ button.reset:focus-visible{outline:3px solid var(--pen)}
    <h2>วันไหนขี่เหนื่อยสุด</h2>
    <p class="scribble" style="margin:4px 0 0">ระยะประมาณตามถนนหลัก ไม่รวมแวะ · สีเขียวคือวันนอนบ้าน</p>
    <div class="bars" id="bars"></div>
+  </div>
+ </section>
+
+ <section class="page" id="budget">
+  <h2>งบทริป (2 คน)</h2>
+  <p class="scribble" style="margin:4px 0 0">รวมกิน เที่ยว ห้องพัก น้ำมัน · นครพนมนอนบ้านเรา ไม่เสียค่าห้อง · ราคาประมาณ</p>
+  <div class="rcpt">
+   <ul id="budgetlist"></ul>
+   <div class="sum" id="budgetsum"></div>
   </div>
  </section>
 
@@ -249,6 +269,8 @@ const P={msk:[114,392,'มหาสารคาม','r'],kls:[147,354,'กาฬ
 const book=[['ด่วน!','โรงแรมในเมืองบึงกาฬ 31 ธ.ค. (1 คืน)','เต็มเร็ว เอาที่เดินไปถนนข้าวเม่าได้'],['','โรงแรมในเมืองสกลนคร 27 ธ.ค. + 1 ม.ค.','มีที่จอดมอไซในร่ม'],['','บอกที่บ้านนครพนม 28–31 ธ.ค.','พาแฟนไปนอนบ้าน 3 คืน'],['','เช็คมอไซ','ยาง เบรก โซ่ น้ำมันเครื่อง ไฟ'],['','พ.ร.บ./ภาษี/ใบขับขี่ ยังไม่หมดอายุ','ด่านปีใหม่ตรวจเยอะ'],['','เช็คเพจงานไฟนครพนม + บึงกาฬ','กำหนดการ/ปิดถนน'],['','เช็คเวลาเปิดพิพิธภัณฑ์สิรินธร','']];
 const pack=[['','หมวกกันน็อกเต็มใบ 2 ใบ','ลมเย็น+ฝุ่น'],['','แจ็คเก็ตกันลม ถุงมือ ผ้าบัฟ','ลมตีหนาวมาก'],['','ของสะท้อนแสง',''],['','เสื้อกันฝน + ถุงกันน้ำ',''],['','เป้เล็ก/ตะกร้าท้าย + สายรัด','ของน้อยๆ ฝากบางส่วนไว้บ้านได้'],['','รองเท้าผ้าใบหุ้มข้อ','ขี่ + เดินภูทอก'],['','powerbank + ที่จับมือถือ',''],['','ยาประจำตัว',''],['','เงินสด','บางร้านไม่รับโอน'],['','ขาตั้งกล้องเล็ก','รูปคู่!'],['','บัตรประชาชน ใบขับขี่','']];
 const credits=[['mekong','Mekong River in Nakhon Phanom','Oat','Public domain','https://commons.wikimedia.org/wiki/File:Mekong_River_in_Nakhon_Phanom.jpg'],['phanom','Phra That Phanom 06','Kittipong khunnen','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Phra_That_Phanom_06.jpg'],['phutok2','Wat Phu Tok','Carly 64','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Wat_Phu_Tok.jpg'],['phutok','Bridge around Wat Phu Tok','Erwannjacquin','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Bridge_around_what_phu_tok,_october_2014.JPG'],['nonghan','Nong Han Lake','nakhon100','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Nong_Han_Lake_(2499138321).jpg'],['clock','Clock tower at Nakhon Phanom','wayne77','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Clock_tower_at_Nakhon_Phanom_-_panoramio.jpg']];
+const budget=[['27 ธ.ค.','สารคาม → สกลฯ',1000,700,100,200,'โรงแรมสกลฯ · ค่าเข้าพิพิธภัณฑ์สิรินธร'],['28 ธ.ค.','สกลฯ → บ้าน',0,700,500,100,'ผ้าย้อมครามสกลฯ'],['29 ธ.ค.','นครพนมในเมือง',0,700,300,50,'ของกินงานไฟริมโขง'],['30 ธ.ค.','ธาตุพนม + เรณู',0,700,300,100,'ผ้า/ของฝากเรณูนคร'],['31 ธ.ค.','→ บึงกาฬ',1500,800,800,200,'ห้องคืนเคาท์ดาวน์แพงขึ้น · รถหินสามวาฬ ~500 ต่อคัน หารคนอื่นได้'],['1 ม.ค.','ภูทอก → สกลฯ',1000,700,100,200,'โรงแรมสกลฯ · ทำบุญภูทอก'],['2 ม.ค.','สกลฯ → สารคาม',0,600,0,200,'']];
+const RESERVE=1250;
 const KEY='isan-trip-v1';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
@@ -260,6 +282,12 @@ $('days').innerHTML=days.map(x=>{const ph=!!x.photos;const cls=ph?(flip++%2?' fl
 $('booklist').innerHTML=book.map((b,i)=>li('b-'+i,b)).join('');
 $('packlist').innerHTML=pack.map((b,i)=>li('k-'+i,b)).join('');
 $('credits').innerHTML=credits.map(([,t,a,l,u])=>`<li><a href="${u}">${t}</a> — ${a} (${l})</li>`).join('');
+const baht=n=>n.toLocaleString('th-TH');
+$('budgetlist').innerHTML=budget.map(([d,w,r,f,x,g,n])=>`<li><div class="ln"><b>${d}</b><span class="w">${w}</span><i></i><b>${baht(r+f+x+g)}</b></div><small><span>ห้อง ${r?baht(r):'นอนบ้าน'}</span> · <span>กิน ${baht(f)}</span> · <span>เที่ยว/ช้อป ${baht(x)}</span> · <span>น้ำมัน ${baht(g)}</span>${n?'<br>'+n:''}</small></li>`).join('');
+const cat=i=>budget.reduce((a,b)=>a+b[i],0);
+const rows=[['ห้องพัก 3 คืน',cat(2)],['กิน',cat(3)],['เที่ยว/ช้อป',cat(4)],['น้ำมัน ~1,000 กม.',cat(5)],['สำรอง (ยางรั่ว ฝนตก ของฝาก)',RESERVE]];
+const total=rows.reduce((a,r)=>a+r[1],0);
+$('budgetsum').innerHTML=rows.map(([t,v])=>`<div class="ln"><span>${t}</span><i></i><b>${baht(v)}</b></div>`).join('')+`<div class="ln tot"><span>รวม</span><i></i><span>${baht(total)} บาท</span></div><small>ตกคนละ ~${baht(total/2)} บาท</small>`;
 const max=Math.max(...days.map(x=>x.km));
 $('bars').innerHTML=days.map(x=>`<div class="bar${x.home?' home':''}"><span>${x.d} ${x.m.split(' · ')[1].slice(0,3)}.</span><div style="width:${x.km/max*100}%"></div><span>${x.km} กม.</span></div>`).join('');
 $('stops').innerHTML=Object.entries(P).map(([k,[x,y,n,s]])=>`<g class="stop" data-k="${k}"><circle cx="${x}" cy="${y}" r="${k=='npm'?9:6}" fill="${k=='npm'?'#c4313b':'#f7f3ea'}" stroke="#23262e" stroke-width="2.2"/><text x="${s=='l'?x-14:x+12}" y="${y+6}" text-anchor="${s=='l'?'end':'start'}" fill="${k=='npm'?'#c4313b':'#23262e'}" font-size="${k=='npm'?20:17}">${n}</text></g>`).join('');
